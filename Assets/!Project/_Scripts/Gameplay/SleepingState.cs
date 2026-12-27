@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Lets the egg rest, then starts a random symptom.
+// Lets the egg rest, then starts the next symptom.
 public class SleepingState : IEggState
 {
     private readonly Egg _egg;
@@ -21,7 +21,7 @@ public class SleepingState : IEggState
     public void Tick(DeviceType heldDevice, float deltaTime)
     {
         _remainingTime -= deltaTime;
-        if (_remainingTime <= 0f) _egg.ChangeState(CreateRandomSymptom());
+        if (_remainingTime <= 0f) _egg.ChangeState(CreateNextSymptom());
     }
 
     public void Exit()
@@ -29,12 +29,12 @@ public class SleepingState : IEggState
         Debug.Log("The egg woke up");
     }
 
-    private IEggState CreateRandomSymptom()
+    private IEggState CreateNextSymptom()
     {
-        switch (Random.Range(0, 3))
+        switch (_egg.SymptomPicker.PickNext())
         {
-            case 0: return new ColdState(_egg);
-            case 1: return new HotState(_egg);
+            case DeviceType.Heater: return new ColdState(_egg);
+            case DeviceType.Fan: return new HotState(_egg);
             default: return new AgitatedState(_egg);
         }
     }

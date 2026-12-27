@@ -1,0 +1,104 @@
+DON'T WAKE IT - MİMARİ AÇIKLAMA
+DOT303 Tasarım Desenleri
+
+Unity sürümü: 6000.7.0f1 (URP 17.7.0, Input System 6.7.0)
+Sahne: Assets/!Project/Levels/Scenes/scene_main_game.unity
+Scriptler: Assets/!Project/_Scripts/ (28 script)
+
+
+1. NASIL OYNANIR?
+
+Amaç, yumurtayı beş dakika boyunca uyutmak. Üçüncü çatlakta oyun kaybedilir.
+
+- Sahneyi açın ve Play'e basın.
+- BEGIN EXPERIMENT düğmesine farenin sol tuşuyla tıklayın. Geri sayım başlar.
+- Yumurtanın belirtisine bakın ve doğru düğmeyi basılı tutun:
+
+    Titriyor             -> HEAT   (ısıtıcı)
+    Buhar çıkıyor        -> COOL   (vantilatör)
+    Sağa sola sallanıyor -> MUSIC  (müzik kutusu)
+
+- Belirti kaybolunca bir saniye içinde bırakın. Bırakmazsanız yeni belirti başlar.
+- Fareyi hareket ettirince kamera hafifçe döner.
+- Oyun bitince R yeniden başlatır. ESC build'de oyunu kapatır.
+
+Çatlak oluşturmak için: belirti başlayınca hiçbir düğmeye basmayın. İlk
+dakikada yaklaşık 12 saniye sonra kabuk çatlar. Yanlış düğme bu süreyi
+yarıya indirir.
+
+
+2. STATE DESENİ
+
+Neden: Yumurta her durumda farklı davranır. Hepsini tek script'te if ile
+yazmak yerine her durumun kuralı kendi sınıfındadır.
+
+Arayüz:          IEggState.cs       Enter(), Tick(), Exit()
+Durum makinesi:  Egg.cs             ChangeState() eski durumun Exit(), yeni
+                                    durumun Enter() metodunu çağırır.
+Ortak taban:     SymptomState.cs    Üç belirtinin ortak tedavi, tehlike ve
+                                    bırakma süresi kuralları (abstract).
+
+Somut durumlar:
+    SleepingState.cs    Bekler, sonra sıradaki belirtiyi başlatır.
+    ColdState.cs        Doğru cihaz ısıtıcı. Fazlası HotState'e geçirir.
+    HotState.cs         Doğru cihaz vantilatör. Fazlası ColdState'e geçirir.
+    AgitatedState.cs    Doğru cihaz müzik kutusu. Fazlası yeni AgitatedState.
+    HatchingState.cs    Üçüncü çatlaktan sonraki son durum. Çıkışı yoktur.
+
+Örnek geçiş (ColdState -> SleepingState):
+    1. Oyuncu HEAT'i basılı tutar. PlayerController.HeldDevice = Heater olur.
+    2. GameManager her karede Egg.Tick() çağırır, Egg bunu ColdState'e iletir.
+    3. İlerleme dolunca titreme durur.
+    4. Oyuncu düğmeyi bırakır. SymptomState, Egg.ChangeState() ile
+       SleepingState'e geçer.
+    5. Ekranda yumurta hareketsiz kalır, titreme sesi kesilir.
+
+
+3. OBSERVER DESENİ
+
+Neden: Çatlak olunca görüntü, ses ve lamba tepki verir. GameManager bu
+script'leri tanımaz, sadece haberi duyurur. Yeni bir dinleyici eklemek için
+GameManager değişmez.
+
+Yayıncı:         CrackChannel.cs    ScriptableObject, Action<int> OnCracked
+Olay asset'i:    Assets/!Project/Data/data_crack-channel.asset
+Duyuran:         GameManager.cs     AddCrack() içinde crackChannel.Raise()
+
+Dinleyiciler:
+    ShellDamageView.cs  Kabukta çatlak sayısı kadar çatlak gösterir.
+    CrackAudio.cs       Çatlak sesini çalar.
+    LampView.cs         İlk iki çatlakta lambayı titretir.
+
+Üç dinleyici de OnEnable içinde abone olur, OnDisable içinde çıkar.
+
+Aboneliği denemek için:
+    1. Play'de Desk/Egg üzerindeki CrackAudio bileşenini kapatın.
+    2. Bir çatlak oluşturun: çatlak görünür, lamba titrer ama ses çıkmaz.
+    3. Bileşeni açın, bir çatlak daha oluşturun: ses bir kez çalar.
+
+
+4. DİĞER SCRIPTLER
+
+Core/
+    GameManager             Turu yönetir: süre, çatlak sayısı, sonuç.
+    GameState               Bekliyor, oynanıyor, kazanıldı, kaybedildi.
+    GameConfig              Denge ayarları (data_game-config.asset).
+    EndingDirector          Kazanma ve kaybetme sahnelerini oynatır.
+    SessionControls         R ile yeniden başlatır, ESC ile oyunu kapatır.
+Player/
+    PlayerController        Fareyi okur, basılı cihazı bildirir.
+    PlayerCameraController  Kamerayı küçük açılarla döndürür.
+Gameplay/
+    Device                  Düğmenin hangi cihaza ait olduğunu söyler.
+    DeviceType              Cihazların adları.
+    DeviceView              Düğmenin, cihazın ve sesinin çalışmasını gösterir.
+    SymptomPicker           Sıradaki belirtiyi seçer. Aynısını üst üste
+                            seçmez, uzun süre gelmeyeni öne alır.
+    StartButton             Turu başlatır.
+    EggView                 Titreme, nabız, sallanma ve buhar.
+    EggAudio                Belirti sesleri ve kalp atışı.
+    LampView                Sahne açılırken ve ilk iki çatlakta lambayı
+                            titretir.
+UI/
+    ClockView               Kalan süreyi duvardaki saatte gösterir.
+    ClockAudio              Tur sürerken her saniye tik tak çalar.

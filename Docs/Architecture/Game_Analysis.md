@@ -33,7 +33,7 @@ Ekranda görünmeyen gizli bir tehlike barı var. Semptom varken hiçbir şey ya
 
 ## 3. Scriptler
 
-Toplam **23 script**. Yollar `Assets/!Project/_Scripts/` altındadır.
+Toplam **28 script**. Yollar `Assets/!Project/_Scripts/` altındadır.
 
 | No | Script | Klasör | Tür | Tek işi |
 | --- | --- | --- | --- | --- |
@@ -45,13 +45,13 @@ Toplam **23 script**. Yollar `Assets/!Project/_Scripts/` altındadır.
 | 6 | `IEggState` | `Interfaces/` | Interface | Ortak sözleşme: `Enter`, `Tick`, `Exit` |
 | 7 | `Egg` | `Gameplay/` | MonoBehaviour | Aktif durumu, tehlikeyi, ilerlemeyi ve geçen süreyi tutar, durumu değiştirir |
 | 8 | `SymptomState` | `Gameplay/` | Abstract class | Üç semptomun ortak tehlike, ilerleme ve bırakma süresi hesabını yapar |
-| 9 | `SleepingState` | `Gameplay/` | Class | Bekler, sonra rastgele bir semptom seçer |
+| 9 | `SleepingState` | `Gameplay/` | Class | Bekler, sonra `SymptomPicker`'ın seçtiği semptomu başlatır |
 | 10 | `ColdState` | `Gameplay/` | Class | Doğru cihaz ısıtıcı, fazlası `HotState` |
 | 11 | `HotState` | `Gameplay/` | Class | Doğru cihaz fan, fazlası `ColdState` |
 | 12 | `AgitatedState` | `Gameplay/` | Class | Doğru cihaz müzik kutusu, fazlası yeniden `AgitatedState` |
 | 13 | `HatchingState` | `Gameplay/` | Class | Üçüncü çatlakta yumurtayı dondurur, çıkışı yoktur |
 | 14 | `DeviceType` | `Gameplay/` | Enum | Cihazları adlandırır: yok, ısıtıcı, fan, müzik kutusu |
-| 15 | `Device` | `Gameplay/` | MonoBehaviour | Cihazı çalıştırır ve durdurur. Üç cihaz aynı scripti kullanır |
+| 15 | `Device` | `Gameplay/` | MonoBehaviour | Düğmenin hangi cihaza ait olduğunu söyler |
 | 16 | `CrackChannel` | `Gameplay/` | ScriptableObject | Çatlak haberini duyurur |
 | 17 | `ShellDamageView` | `Gameplay/` | MonoBehaviour | Haberi duyar, kabuktaki çatlağı gösterir |
 | 18 | `CrackAudio` | `Gameplay/` | MonoBehaviour | Haberi duyar, çatlak sesini çalar |
@@ -60,11 +60,16 @@ Toplam **23 script**. Yollar `Assets/!Project/_Scripts/` altındadır.
 | 21 | `ClockView` | `UI/` | MonoBehaviour | Kalan süreyi masadaki saatte gösterir |
 | 22 | `GameState` | `Core/` | Enum | Turun durumlarını adlandırır: bekliyor, oynanıyor, kazanıldı, kaybedildi |
 | 23 | `StartButton` | `Gameplay/` | MonoBehaviour | Basılınca `GameManager`'a turu başlatmasını söyler |
+| 24 | `DeviceView` | `Gameplay/` | MonoBehaviour | Cihaz basılı tutulurken düğmeyi, hareketi, parlamayı ve sesi çalıştırır. Üç cihaz aynı scripti kullanır |
+| 25 | `LampView` | `Gameplay/` | MonoBehaviour | Sahne açılırken ve ilk iki çatlakta lambayı titretir |
+| 26 | `SymptomPicker` | `Gameplay/` | Class | Sıradaki semptomu seçer: aynısı üst üste gelmez, üç semptomdur gelmeyen zorunlu gelir |
+| 27 | `ClockAudio` | `UI/` | MonoBehaviour | Tur sürerken her saniye hafif bir tik ya da tak çalar |
+| 28 | `SessionControls` | `Core/` | MonoBehaviour | Oyun bitince R ile yeniden başlatır, ESC ile oyunu kapatır |
 
 ### Desenler
 
 - **State:** `Egg` durum makinesidir. `IEggState` sözleşmedir. Beş somut durum 9-13 numaralardır.
-- **Observer:** `GameManager` çatlağı `CrackChannel` üzerinden duyurur. `ShellDamageView` ve `CrackAudio` birbirini bilmeden dinler. `OnEnable` içinde abone olur, `OnDisable` içinde çıkarlar.
+- **Observer:** `GameManager` çatlağı `CrackChannel` üzerinden duyurur. `ShellDamageView`, `CrackAudio` ve `LampView` birbirini bilmeden dinler. `OnEnable` içinde abone olur, `OnDisable` içinde çıkarlar.
 
 ### Bir karede sıra
 
@@ -86,3 +91,4 @@ Toplam **23 script**. Yollar `Assets/!Project/_Scripts/` altındadır.
 5. `CrackChannel`, `ShellDamageView`, `CrackAudio`, `HatchingState`
 6. `EggView`, `EggAudio`
 7. `EndingDirector`
+8. `DeviceView`, `LampView`, `SymptomPicker`, `ClockAudio`, `SessionControls`

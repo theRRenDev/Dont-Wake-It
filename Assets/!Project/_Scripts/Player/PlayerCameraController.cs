@@ -12,6 +12,9 @@ public class PlayerCameraController : MonoBehaviour
     [Tooltip("Largest tilt up or down, in degrees.")]
     [SerializeField, Range(0f, 90f)] private float maxPitch = 10f;
 
+    // Narrower screens widen the view so the whole desk stays visible.
+    private const float DesignAspect = 16f / 9f;
+
     private Quaternion _initialRotation;
     private float _yaw;
     private float _pitch;
@@ -26,6 +29,10 @@ public class PlayerCameraController : MonoBehaviour
         }
 
         _initialRotation = playerCamera.transform.localRotation;
+
+        if (playerCamera.aspect >= DesignAspect) return;
+        float width = Camera.VerticalToHorizontalFieldOfView(playerCamera.fieldOfView, DesignAspect);
+        playerCamera.fieldOfView = Camera.HorizontalToVerticalFieldOfView(width, playerCamera.aspect);
     }
 
     public void Look(Vector2 pointerPosition)

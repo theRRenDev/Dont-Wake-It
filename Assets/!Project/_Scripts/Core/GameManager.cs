@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerController player;
     [SerializeField] private CrackChannel crackChannel;
 
-    private const int MaxCracks = 3;
+    public const int MaxCracks = 3;
     private int _crackCount;
 
     public float RemainingTime { get; private set; }
@@ -54,10 +54,17 @@ public class GameManager : MonoBehaviour
         if (State == GameState.Lost) return;
         if (RemainingTime > 0f) return;
 
-        State = GameState.Won;
+        EndRound(GameState.Won);
         egg.ChangeState(new SleepingState(egg));
         endingDirector.PlayWon();
         Debug.Log("Round Won");
+    }
+
+    private void EndRound(GameState result)
+    {
+        State = result;
+        // Releases the held device and stops further presses.
+        player.enabled = false;
     }
 
     private void AddCrack()
@@ -73,7 +80,7 @@ public class GameManager : MonoBehaviour
         }
 
         egg.ChangeState(new HatchingState());
-        State = GameState.Lost;
+        EndRound(GameState.Lost);
         endingDirector.PlayLost();
         Debug.Log("Round Lost");
     }

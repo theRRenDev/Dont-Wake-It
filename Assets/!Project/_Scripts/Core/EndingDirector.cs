@@ -8,6 +8,8 @@ public class EndingDirector : MonoBehaviour
     [Header("Screen")]
     [SerializeField] private CanvasGroup blackScreen;
     [SerializeField] private TMP_Text resultText;
+    [Tooltip("Seconds the result shows before the player can restart.")]
+    [SerializeField, Min(0f)] private float resultDuration = 1.5f;
 
     [Header("Room")]
     [Tooltip("Sources that go silent when the round ends.")]
@@ -28,6 +30,9 @@ public class EndingDirector : MonoBehaviour
     [Tooltip("Seconds the green light shows before the fade.")]
     [SerializeField, Min(0f)] private float greenLightDuration = 2.5f;
     [SerializeField, Min(0.1f)] private float fadeDuration = 2f;
+
+    // True once the result has been on screen long enough to read.
+    public bool IsFinished { get; private set; }
 
     private void Awake()
     {
@@ -71,7 +76,7 @@ public class EndingDirector : MonoBehaviour
         endingSource.PlayOneShot(screamClip);
         yield return new WaitForSecondsRealtime(screamClip.length);
 
-        resultText.text = "CONTAINMENT FAILED.";
+        yield return ShowResult("CONTAINMENT FAILED.");
     }
 
     private IEnumerator WonSequence()
@@ -88,7 +93,14 @@ public class EndingDirector : MonoBehaviour
             yield return null;
         }
 
-        resultText.text = "CONTAINMENT SUCCESSFUL.";
+        yield return ShowResult("CONTAINMENT SUCCESSFUL.");
+    }
+
+    private IEnumerator ShowResult(string message)
+    {
+        resultText.text = message;
+        yield return new WaitForSecondsRealtime(resultDuration);
+        IsFinished = true;
     }
 
     private void SilenceRoom()

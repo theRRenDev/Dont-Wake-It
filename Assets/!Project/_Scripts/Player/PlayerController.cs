@@ -37,6 +37,11 @@ public class PlayerController : MonoBehaviour
             HeldDevice = DeviceType.None;
     }
 
+    private void OnDisable()
+    {
+        HeldDevice = DeviceType.None;
+    }
+
     private void PressButton()
     {
         Vector2 pointer = pointAction.action.ReadValue<Vector2>();

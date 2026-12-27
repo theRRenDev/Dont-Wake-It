@@ -1,3 +1,4 @@
+// Defines what every egg state must do.
 public interface IEggState
 {
     void Enter();

@@ -26,6 +26,7 @@ public abstract class SymptomState : IEggState
         _crackDuration = _egg.Config.GetCrackDuration(_egg.ElapsedTime);
         _mustReleaseFirst = true;
         _egg.SetTreatment(0f, 0f);
+        _egg.SymptomPicker.Record(CorrectDevice);
         Debug.Log($"{GetType().Name} started");
     }
 

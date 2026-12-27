@@ -10,10 +10,12 @@ public class Egg : MonoBehaviour
     public float Danger { get; private set; }
     public float ElapsedTime { get; private set; }
     public GameConfig Config { get; private set; }
+    public SymptomPicker SymptomPicker { get; private set; }
 
     public void Initialize(GameConfig config)
     {
         Config = config;
+        SymptomPicker = new SymptomPicker();
         ElapsedTime = 0f;
     }
 
