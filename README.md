@@ -101,10 +101,10 @@ stateDiagram-v2
 - [x] Game design document
 - [x] Project setup
 - [x] Simple blockout of the desk, egg, devices and buttons
-- [ ] Egg states, hold controls and the five-minute loop
-- [ ] Models and scene
-- [ ] Lighting and effects
-- [ ] Sound and both endings
+- [x] Egg states, hold controls and the five-minute loop
+- [x] Models and scene
+- [x] Lighting and effects
+- [x] Sound and both endings
 - [ ] Testing and balance
 
 Read the full [Game Design Document](Docs/Dont-Wake-It-GDD.pdf) for every rule and number. It contains spoilers for both endings.
