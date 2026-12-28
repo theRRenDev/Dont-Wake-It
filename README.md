@@ -11,7 +11,7 @@ One desk. Three buttons. Five minutes until the containment team arrives.
 [![URP 17.7](https://img.shields.io/badge/URP-17.7-2f5f9e)](https://docs.unity3d.com/Manual/urp/urp-introduction.html)
 ![Genre: Horror](https://img.shields.io/badge/Genre-Psychological_Horror-b3261e)
 ![Status: v1.0.0](https://img.shields.io/badge/Status-v1.0.0-3f7a4d)
-![AI use: Docs and ideas only](https://img.shields.io/badge/AI_use-Docs_and_ideas_only-3f7a4d)
+![AI use: Docs, ideas, models and sounds](https://img.shields.io/badge/AI_use-Docs,_ideas,_models_and_sounds-d4a017)
 
 <img src="https://raw.githubusercontent.com/theRRenDev/Dont-Wake-It/countdown/countdown.svg" alt="Countdown in days to the project deadline, 31 December 2026 at 23:59 Turkey time" width="420">
 
@@ -25,7 +25,7 @@ One desk. Three buttons. Five minutes until the containment team arrives.
 > This is a course project. Version 1.0.0 is playable from start to finish. The pictures on this page are **AI-generated concept art** from the design document, not screenshots.
 
 > [!IMPORTANT]
-> **AI use:** In this project, AI was used only for documentation and for discussing ideas. The making of the game itself contains no AI elements.
+> **AI use:** The 3D models and sound effects in this game were made with AI. AI was also used for documentation and for discussing ideas.
 
 <a id="game"></a>
 
