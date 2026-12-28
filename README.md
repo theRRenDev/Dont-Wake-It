@@ -10,7 +10,7 @@ One desk. Three buttons. Five minutes until the containment team arrives.
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-14140f?logo=unity&logoColor=white)](https://unity.com)
 [![URP 17.7](https://img.shields.io/badge/URP-17.7-2f5f9e)](https://docs.unity3d.com/Manual/urp/urp-introduction.html)
 ![Genre: Horror](https://img.shields.io/badge/Genre-Psychological_Horror-b3261e)
-![Status: Early development](https://img.shields.io/badge/Status-Early_development-d4a017)
+![Status: v1.0.0](https://img.shields.io/badge/Status-v1.0.0-3f7a4d)
 ![AI use: Docs and ideas only](https://img.shields.io/badge/AI_use-Docs_and_ideas_only-3f7a4d)
 
 <img src="https://raw.githubusercontent.com/theRRenDev/Dont-Wake-It/countdown/countdown.svg" alt="Countdown in days to the project deadline, 31 December 2026 at 23:59 Turkey time" width="420">
@@ -22,7 +22,7 @@ One desk. Three buttons. Five minutes until the containment team arrives.
 <img src="Docs/Images/concept_station.jpg" alt="Concept art of a pale egg on a rusty desk in a dark laboratory, with a heater, a fan, a music box, a red 05:00 clock and HEAT, MUSIC and COOL buttons" width="100%">
 
 > [!NOTE]
-> This is a course project in early development. The pictures on this page are **AI-generated concept art** from the design document, not screenshots. The sections below describe the planned game.
+> This is a course project. Version 1.0.0 is playable from start to finish. The pictures on this page are **AI-generated concept art** from the design document, not screenshots.
 
 > [!IMPORTANT]
 > **AI use:** In this project, AI was used only for documentation and for discussing ideas. The making of the game itself contains no AI elements.
@@ -71,10 +71,10 @@ Reach `00:00` with fewer than three cracks and you survive.
 
 ## 🧬 Design patterns
 
-I am making this game for a Design Patterns course (DOT303). Two patterns shape the planned code:
+I am making this game for a Design Patterns course (DOT303). Two patterns shape the code:
 
 - **State** controls the egg. It is always in one state: Sleeping, Cold, Hot, Agitated or Hatching.
-- **Observer** announces damage. One crack event updates the shell and the sound separately, through a ScriptableObject channel.
+- **Observer** announces damage. One crack event updates the shell, the sound and the lamp separately, through a ScriptableObject channel.
 
 ```mermaid
 stateDiagram-v2
